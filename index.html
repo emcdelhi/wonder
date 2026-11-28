@@ -100,6 +100,18 @@ body.gnon{background:#eff0ea}body.gnon .top{background:#1d211f}
 .it.done{position:static;inset:auto;z-index:auto;background:transparent;justify-content:flex-start;padding:10px 4px}
 .sil{border-bottom:1px solid #eef2f1;padding:10px 2px}.sil .h{display:flex;gap:8px;align-items:flex-start}.sil .h b{flex:1;font-size:15px}.sil .h b.nw{color:#1d4ed8}.sil .g{display:grid;grid-template-columns:1.1fr .9fr 1fr 1fr;gap:6px;margin-top:6px}
 .sil .g input{padding:8px;font-size:15px}.sil .g label{font-size:11px;color:#6b7c79}.sil .x{border:0;background:none;color:#b42318;font-size:20px}.sil .d{font-size:12px;color:#6b7280;margin-top:2px}
+/* 29-Nov phone checker: 44px tap targets, orb clear of bottom bars, quotation labels */
+#hb{min-width:44px;min-height:44px;font-size:20px}
+#tact button{min-width:44px;min-height:44px}
+.stp{width:44px;height:44px}
+.it .x{min-width:34px;min-height:44px;font-size:18px}
+#lnc,#ladd{display:inline-block;padding:12px 6px}
+#gnf,#gnv,#gnc{display:inline-block;padding:12px 4px;font-size:13px!important}
+body:has(#gfab.on) .bar{padding-left:66px}
+/* boxes opened from 🔍 Search must sit ON TOP of it (search z 65) */
+.done:not(.gsr){z-index:70}.sheet{z-index:72}.toast{z-index:90}
+.qlb{display:flex;flex-direction:column;font-size:11px;color:#6b7c79;gap:2px}.qlb input{width:78px;flex:0 0 auto!important;height:auto}
+.qam{display:block;font-weight:700;color:#0f766e;font-size:13px}
 </style>
 </head>
 <body>
@@ -149,7 +161,7 @@ async function home(keep){document.body.classList.remove('gnon');gvStop();const 
  try{ME=await call('mHome')}catch(e){if(e.message!='stop')$('#app').innerHTML='<div class=card><b class=err>'+esc(e.message)+'</b><div style="height:10px"></div><button class="btn ghost" onclick="home()">Try again</button></div>';return}
  $('#sub').textContent='Hello '+ME.name+' · '+SHOP;if(RO&&lGet().some(x=>x.id==RO))setTimeout(()=>{nav(lists);nav(()=>listOpen(RO))},60);setTimeout(()=>{if(!ITF)itemsFresh().catch(()=>{})},600);const F=ME.flags||{},open=ME.counts.filter(c=>c.status=='open').length,sent=(ls('wm_q_'+U(ME.name))||[]);
  $('#app').innerHTML=`<div class=tiles>${F.count?`<div class=tile id=tc><div class=i>📦</div>Stock count<div class=n>${open?open+' to count':'nothing to count'}</div></div>`:''}
-  ${F.count?`<div class=tile id=tl><div class=i>📋</div>My scan lists<div class=n>${(ls('wm_lists_'+U(ME.name))||[]).length} on this phone</div></div>`:''}
+  ${F.count?`<div class=tile id=tl><div class=i>📋</div>My scan lists<div class=n>${(L0=>{const ns=L0.filter(x=>!x.up&&x.lines.length).length;return L0.length+' on this phone'+(ns?'<br><b style="color:#b5600f">⚠ '+ns+' not sent to shop</b>':'')})(ls('wm_lists_'+U(ME.name))||[])}</div></div>`:''}
   ${F.quote?`<div class=tile id=tq><div class=i>📝</div>New quotation<div class=n>${sent.length?sent.length+' sent':'send to the shop'}</div></div>`:''}
   ${F.gstock?`<div class=tile id=tsi><div class=i>📥</div>Stock aaya<div class=n>photo of bill / parchi</div></div>`:''}
   <div class="tile gt" id=tg><span class="gorb br"></span>Ask Genie<div class=n>AI assistant</div></div>
@@ -243,7 +255,7 @@ let APPR=[];
 function apprCnt(x){hb(1);$('#ttl').textContent='📋 Count No. '+x.no;const D={};x.lines.forEach(l=>D[l.id]=l.h?'hold':'acc');const A=[['acc','✔','#0f766e'],['hold','⏸','#8a4b0f'],['rej','✖','#b42318']];
  const draw=()=>{const c={acc:0,hold:0,rej:0};Object.values(D).forEach(v=>c[v]++);$('#app').innerHTML=`<div class=card><div class=note>${esc([x.by,dmy(x.date),x.mc].join(' · '))}${x.note?'<br>'+esc(x.note):''}</div>
   <div class=row style="gap:6px;margin:8px 0"><button class="btn ghost" data-all=acc>✔ All accept</button><button class="btn ghost" data-all=hold>⏸ All hold</button></div>
-  ${x.lines.map(l=>{const it=itById(l.id)||{};return`<div class=it style="align-items:center">${it.p?`<img class=thumb src="${esc(it.p)}" data-iv=${l.id}>`:''}<div class=nm data-iv=${l.id}><b>${esc(l.n)}</b><span>Counted ${f2(l.c)} · Book ${f2(l.b)} · <b style="color:${l.d<0?'#b42318':l.d>0?'#0f766e':'#555'}">${l.d>0?'+':''}${f2(l.d)}</b> ${esc(l.u)}</span></div><div style="display:flex;gap:4px">${A.map(([v,t,col])=>`<button data-l=${l.id} data-v=${v} style="width:40px;height:40px;border-radius:10px;border:2px solid ${D[l.id]==v?col:'#dfe7e5'};background:${D[l.id]==v?col:'#fff'};color:${D[l.id]==v?'#fff':col};font-size:18px">${t}</button>`).join('')}</div></div>`}).join('')}</div>
+  ${x.lines.map(l=>{const it=itById(l.id)||{};return`<div class=it style="align-items:center">${it.p?`<img class=thumb src="${esc(it.p)}" data-iv=${l.id}>`:''}<div class=nm data-iv=${l.id}><b>${esc(l.n)}</b><span>Counted ${f2(l.c)} · Book ${f2(l.b)} · <b style="color:${l.d<0?'#b42318':l.d>0?'#0f766e':'#555'}">${l.d>0?'+':''}${f2(l.d)}</b> ${esc(l.u)}</span></div><div style="display:flex;gap:4px">${A.map(([v,t,col])=>`<button data-l=${l.id} data-v=${v} style="width:46px;height:46px;border-radius:10px;border:2px solid ${D[l.id]==v?col:'#dfe7e5'};background:${D[l.id]==v?col:'#fff'};color:${D[l.id]==v?'#fff':col};font-size:18px">${t}</button>`).join('')}</div></div>`}).join('')}</div>
   <div class=bar><div class=st>✔ ${c.acc} · ⏸ ${c.hold} · ✖ ${c.rej}</div><button class="btn" id=acs>Verify &amp; update stock</button></div>`;
   document.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{D[b.dataset.l]=b.dataset.v;draw()});document.querySelectorAll('[data-all]').forEach(b=>b.onclick=()=>{Object.keys(D).forEach(k=>D[k]=b.dataset.all);draw()});
   document.querySelectorAll('[data-iv]').forEach(b=>b.onclick=()=>itemSheet(itById(+b.dataset.iv)));
@@ -291,13 +303,13 @@ async function quote(){hb(1);$('#ttl').textContent='New quotation';try{await loa
  const keepQ=()=>{QT.party=$('#qp').value.trim();QT.phone=$('#qm').value.trim();QT.note=$('#qn').value.trim();ls('wm_draft_'+U(ME.name),QT)};
  const byId=id=>ITEMS.find(i=>i.id==id);
  const drawL=()=>{let t=0;$('#ql').innerHTML=QT.lines.map((l,k)=>{const it=byId(l.id)||{n:'?'};const amt=F.rate&&l.r!==''&&l.r!=null?(+l.q||0)*(+l.r||0):null;if(amt!=null)t+=amt;
-   return`<div class=it><div class=nm><b>${esc(it.n)}</b><span>${esc([it.a,it.u].filter(Boolean).join(' · '))}${amt!=null?' · ₹'+f2(amt):''}</span></div><input data-k=${k} data-f=q inputmode=decimal value="${esc(l.q)}" placeholder="qty">${F.rate?`<input data-k=${k} data-f=r inputmode=decimal value="${esc(l.r==null?'':l.r)}" placeholder="rate">`:''}<button class=x data-x=${k}>✕</button></div>`}).join('')||'<p class=note>No items yet.</p>';
+   return`<div class=it><div class=nm><b>${esc(it.n)}</b><span>${esc([it.a,it.u].filter(Boolean).join(' · '))}</span><span class=qam data-amt=${k}>${amt?'₹'+f2(amt):''}</span></div><label class=qlb>Qty<input data-k=${k} data-f=q inputmode=decimal value="${esc(l.q)}" placeholder="0"></label>${F.rate?`<label class=qlb>Rate ₹<input data-k=${k} data-f=r inputmode=decimal value="${esc(l.r==null?'':l.r)}" placeholder="0"></label>`:''}<button class=x data-x=${k}>✕</button></div>`}).join('')||'<p class=note>No items yet.</p>';
   $('#qt').textContent=F.rate&&QT.lines.length?'Total ₹'+f2(t):'';QT.t=F.rate?t:0};
  const add=it=>{if(!it)return;let k=QT.lines.findIndex(l=>l.id==it.id);if(k<0){QT.lines.push({id:it.id,q:'',r:F.rate&&it.r>0?it.r:''});k=QT.lines.length-1}$('#qs').value='';$('#qr').innerHTML='';keepQ();drawL();const x=document.querySelector('[data-k="'+k+'"][data-f=q]');x&&(x.focus(),x.select())};
  $('#qs').oninput=()=>{const ws=U($('#qs').value).split(/\s+/).filter(Boolean),L=ws.length?ITEMS.filter(i=>ws.every(w=>U(i.n+' '+i.a+' '+i.g).includes(w))).slice(0,30):[];$('#qr').innerHTML=L.map(i=>`<div class=it data-a=${i.id} style="cursor:pointer"><div class=nm><b>${esc(i.n)}</b><span>${esc([i.a,i.u].filter(Boolean).join(' · '))}</span></div><span class=ok>＋</span></div>`).join('')};
  $('#qr').onclick=e=>{const r=e.target.closest('[data-a]');if(r)add(byId(r.dataset.a))};
  $('#qs').onkeydown=e=>{if(e.key=='Enter'){e.preventDefault();const it=find($('#qs').value);if(it)add(it)}};$('#qsc').onclick=()=>camScan(t=>{const it=find(t);if(it)add(it);else{$('#qs').value=t;$('#qs').oninput()}});
- $('#ql').addEventListener('input',e=>{const x=e.target.closest('[data-k]');if(!x)return;QT.lines[+x.dataset.k][x.dataset.f]=x.value.trim();keepQ();let t=0;QT.lines.forEach(l=>{if(F.rate&&l.r!==''&&l.r!=null)t+=(+l.q||0)*(+l.r||0)});$('#qt').textContent=F.rate&&QT.lines.length?'Total ₹'+f2(t):'';QT.t=F.rate?t:0});
+ $('#ql').addEventListener('input',e=>{const x=e.target.closest('[data-k]');if(!x)return;QT.lines[+x.dataset.k][x.dataset.f]=x.value.trim();keepQ();{const l=QT.lines[+x.dataset.k],a=document.querySelector('[data-amt="'+x.dataset.k+'"]'),v=F.rate&&l.r!==''&&l.r!=null?(+l.q||0)*(+l.r||0):0;if(a)a.textContent=v?'₹'+f2(v):''}let t=0;QT.lines.forEach(l=>{if(F.rate&&l.r!==''&&l.r!=null)t+=(+l.q||0)*(+l.r||0)});$('#qt').textContent=F.rate&&QT.lines.length?'Total ₹'+f2(t):'';QT.t=F.rate?t:0});
  $('#ql').onclick=e=>{const b=e.target.closest('[data-x]');if(b){QT.lines.splice(+b.dataset.x,1);keepQ();drawL()}};
  ['#qp','#qm','#qn'].forEach(s=>$(s).oninput=keepQ);
  $('#qclr').onclick=()=>{if(!confirm('Clear this quotation?'))return;ls('wm_draft_'+U(ME.name),null);quote()};
@@ -449,7 +461,7 @@ function scanSettings(){hb(1);$('#ttl').textContent='⚙ Scanner settings';
  document.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{SET[b.dataset.c]=b.dataset.v;setSave();if(b.dataset.c=='vol'||b.dataset.c=='voice')beep('ok');scanSettings()});$('#sup').onclick=()=>upCheck(true)}
 async function askQ(name){if(!SET.askQty)return 1;const a=await inBox('Quantity',esc(name),'1',1);if(a==null)return null;const n=+String(a).replace(',','.');return isFinite(n)&&n>0?n:null}
 /* ---------- auto update: version.json on the app site; checked at start, when the app comes back, and every 10 min ---------- */
-const APP_V='28-Nov-2026 17:10';
+const APP_V='29-Nov-2026 02:13';
 async function upCheck(manual){try{const j=await fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json());
  if(j&&j.v&&j.v!==APP_V){const k='wm_upd_'+j.v,t=+(sessionStorage.getItem(k)||0);if(!manual&&Date.now()-t<120000)return;sessionStorage.setItem(k,Date.now());
   try{await leaving()}catch(_){}const b=document.createElement('div');b.className='upd';b.textContent='⟳ Updating WONDER Mobile to '+j.v+'…';document.body.appendChild(b);
@@ -474,7 +486,7 @@ async function scanHit(code,msg){const it=matchItem(IT,code);
 /* ---------- My scan lists (like Barcodica): new list on the phone, scan = +1, save, share, upload to the shop ---------- */
 function LK(){return 'wm_lists_'+U(ME.name)}function lGet(){return ls(LK())||[]}function lPut(L){if(ls(LK(),L)===null)toast('⚠ Phone storage full – send this list and delete old lists',4000)}
 async function lists(){hb(1);sessionStorage.removeItem('wm_open');$('#ttl').textContent='📋 My scan lists';const L=lGet().sort((a,b)=>String(b.at).localeCompare(String(a.at)));
- $('#app').innerHTML=`${L.map(x=>{const q=x.lines.reduce((s,l)=>s+(+l.q||0),0),tt=x.lines.reduce((s,l)=>s+(+l.q||0)*(+l.pk||+x.pack||1),0);return`<div class=lcard data-l="${x.id}"><b>${esc(x.name)}${x.up?' <span class=pill style="color:#0f766e;background:#d7f0ec;font-size:11px">Sent ✓</span>':''}</b><div class=m><span>Barcodes: ${x.lines.length} <small>(Qty: ${f2(q)} · total ${f2(tt)})</small></span><span>${esc(x.at)}</span></div></div>`}).join('')||'<div class=card><p class=note style="margin:0">No list yet. Tap <b>NEW</b>, then scan items – every scan adds 1.</p></div>'}<div style="height:70px"></div><button class=fab id=lnew>⊞ NEW</button>`;
+ $('#app').innerHTML=`${L.map(x=>{const q=x.lines.reduce((s,l)=>s+(+l.q||0),0),tt=x.lines.reduce((s,l)=>s+(+l.q||0)*(+l.pk||+x.pack||1),0);return`<div class=lcard data-l="${x.id}"><b>${esc(x.name)}${x.up?' <span class=pill style="color:#0f766e;background:#d7f0ec;font-size:11px">Sent ✓</span>':x.lines.length?' <span class=pill style="color:#b5600f;background:#fdf0e1;font-size:11px">⚠ Not sent – only on this phone</span>':''}</b><div class=m><span>Barcodes: ${x.lines.length} <small>(Qty: ${f2(q)} · total ${f2(tt)})</small></span><span>${esc(x.at)}</span></div></div>`}).join('')||'<div class=card><p class=note style="margin:0">No list yet. Tap <b>NEW</b>, then scan items – every scan adds 1.</p></div>'}<div style="height:70px"></div><button class=fab id=lnew>⊞ NEW</button>`;
  $('#lnew').onclick=async()=>{const d=new Date(),nm=await inBox('New list','Name (e.g. RACK-3, Godown shelf A)',d.toLocaleDateString('en-IN',{day:'2-digit',month:'short'})+' '+d.toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit',hour12:false}));if(nm==null)return;
   const pk=await inBox('Packing','1 scan =',ls('wm_lastpack')||'1',1,'e.g. 20 = one 20 mtr roll · 1 = one piece');if(pk==null)return;const pack=+String(pk).replace(',','.')||1;ls('wm_lastpack',pack);
   const x={id:'L'+Date.now().toString(36),name:nm.trim()||'List',pack,at:d.toLocaleString('en-IN',{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit',hour12:false}),lines:[]};const A=lGet();A.push(x);lPut(A);nav(()=>listOpen(x.id))};
@@ -612,13 +624,13 @@ async function gnSearch(){let LA;try{LA=await loadItems()}catch(e){return toast(
  LA.concat(OFFI).forEach(i=>{if(i._sz===undefined){i._sz=szOf(i);i._fin=finOf(i);i._br=i._fin.size?brOf(i):''}});
  const cnt=k=>{const m={};LA.concat(OFFI).forEach(i=>{const v=i[k];if(v)m[v]=(m[v]||0)+1});return Object.keys(m).sort((a,b)=>m[b]-m[a]||a.localeCompare(b)).map(v=>[v,m[v]])};
  const SZ=cnt('_sz'),BR=cnt('_br').filter(x=>x[1]>=2);
- const st={q:'',fin:new Set(),sz:new Set(),br:new Set(),sel:new Set(),show:'on'};const base=()=>{L=st.show=='on'?ITEMS:st.show=='off'?OFFI:ITEMS.concat(OFFI);return L};const sh=document.createElement('div');sh.className='done gsr';
+ const st={q:'',fin:new Set(),sz:new Set(),br:new Set(),sel:new Set(),show:'on'};const base=()=>{L=st.show=='on'?ITEMS:st.show=='off'?OFFI:ITEMS.concat(OFFI);L.forEach(i=>{if(i._sz===undefined){i._sz=szOf(i);i._fin=finOf(i);i._br=i._fin.size?brOf(i):''}});return L};const sh=document.createElement('div');sh.className='done gsr';
  const chips=(id,arr,label)=>`<div class=gcl>${label}</div><div class=gch2 id=${id}><button data-v="">All</button>${arr.map(x=>`<button data-v="${esc(x[0])}">${esc(x[0])}</button>`).join('')}</div>`;
  sh.innerHTML=`<div class=gsrh><b>🔍 Search items</b><button id=gsx>✕</button></div><input id=gsq placeholder="Name / alias / code – e.g. 103, EMC000021" autocomplete=off>
   <div class=gcl>Show</div><div class=gch2 id=gsv><button data-w=on class=on>Active</button><button data-w=off>Deactivated <small>${OFFI.length}</small></button><button data-w=all>All</button></div>
   ${chips('gsf',GFIN.map(f=>[f,null]),'Finish')}${chips('gsb',BR,'Brand')}${chips('gss',SZ,'Size')}
   <div class=gsbar><label><input type=checkbox id=gsa> All</label><span id=gsn></span></div><div id=gsl2 class=gsl2></div>
-  <div class=gsft><button class="btn" id=gsk>🧞 Ask Genie</button><button class="btn" id=gse style="background:#334155">⬇ Report</button>${F.count?'<button class="btn" id=gso style="background:#c0392b">⏻ De-active</button>':''}</div>`;document.body.appendChild(sh);try{history.pushState({ov:1},'')}catch(_){}
+  <div class=gsft><button class="btn" id=gsk>🧞 Ask Genie</button><button class="btn" id=gse style="background:#334155">⬇ Report</button>${canEdit()?'<button class="btn" id=gso style="background:#c0392b">⏻ De-active</button>':''}</div>`;document.body.appendChild(sh);try{history.pushState({ov:1},'')}catch(_){}
  const ok=(i,skip)=>{const ws=U(st.q).split(/\s+/).filter(Boolean),h=U(i.n+' '+(i.a||'')+' '+(i.x||[]).join(' '));return ws.every(w=>h.includes(w))&&(skip=='f'||!st.fin.size||[...st.fin].some(f=>i._fin.has(f)))&&(skip=='s'||!st.sz.size||st.sz.has(i._sz))&&(skip=='b'||!st.br.size||st.br.has(i._br))};
  const res=()=>base().filter(i=>ok(i));
  const recount=()=>{base();[['#gsf','f',i=>[...i._fin]],['#gsb','b',i=>[i._br]],['#gss','s',i=>[i._sz]]].forEach(([id,k,val])=>{const m={};L.forEach(i=>{if(ok(i,k))val(i).forEach(v=>{if(v)m[v]=(m[v]||0)+1})});sh.querySelectorAll(id+' button[data-v]').forEach(b=>{const v=b.dataset.v;if(!v)return;const n=m[v]||0;let sm=b.querySelector('small');if(!sm){sm=document.createElement('small');b.appendChild(sm)}sm.textContent=' '+n;b.classList.toggle('zero',!n)})})};
@@ -626,10 +638,10 @@ async function gnSearch(){let LA;try{LA=await loadItems()}catch(e){return toast(
   [['#gsf',st.fin],['#gsb',st.br],['#gss',st.sz]].forEach(([id,set])=>sh.querySelectorAll(id+' button').forEach(b=>b.classList.toggle('on',b.dataset.v?set.has(b.dataset.v):!set.size)));
   sh.querySelector('#gsl2').innerHTML=R.slice(0,300).map(i=>`<label class=gsi><input type=checkbox data-i="${esc(String(i.id))}" ${st.sel.has(String(i.id))?'checked':''}>${i.p?`<img class=thumb src="${esc(i.p)}" data-open="${esc(String(i.id))}">`:''}<span data-open="${esc(String(i.id))}"><b>${esc(i.n)}</b>${i.o?' <small style="color:#c0392b">⏻ deactivated</small>':''}<small>${esc([i.a,i.g].filter(Boolean).join(' · '))}</small></span><em>${F.stock&&i.s!=null?f2(i.s)+' '+esc(i.u||''):''}</em></label>`).join('')+(R.length>300?`<p class=note>Showing 300 of ${R.length} – "All" still takes all ${R.length}.</p>`:'')||'<p class=note>No item – change the words or filters.</p>'};
  const pick=()=>{const R=res();return st.sel.size?L.filter(i=>st.sel.has(String(i.id))):R};
- const obtn=()=>{const b=sh.querySelector('#gso');if(!b)return;const n=st.sel.size||res().length,on=st.show=='off';b.textContent=(on?'✔ Re-active':'⏻ De-active')+' ('+n+')';b.style.background=on?'#1e8449':'#c0392b';b.style.display=st.show=='all'?'none':''};
+ const obtn=()=>{const b=sh.querySelector('#gso');if(!b)return;const n=st.sel.size,on=st.show=='off';b.textContent=(on?'✔ Re-active':'⏻ De-active')+(n?' ('+n+')':' – tick items');b.style.background=n?(on?'#1e8449':'#c0392b'):'#9aa5a3';b.style.display=st.show=='all'?'none':''};
  sh.querySelector('#gsv').onclick=e=>{const b=e.target.closest('[data-w]');if(!b)return;st.show=b.dataset.w;st.sel.clear();sh.querySelector('#gsa').checked=false;sh.querySelectorAll('#gsv button').forEach(x=>x.classList.toggle('on',x==b));draw()};
- const so=sh.querySelector('#gso');if(so)so.onclick=async()=>{const off=st.show!='off',T=pick().filter(i=>off?!i.o:i.o);if(!T.length)return toast('No item');
-  if(T.length>1&&!(await askBox((off?'⏻ De-active ':'✔ Re-active ')+T.length+' item(s)?',off?'Hidden from item lists here and in WONDER. Scan still finds them. Re-active any time from Show › Deactivated.':'They will show in lists again (here and in WONDER).',off?'De-active':'Re-active',off)))return;
+ const so=sh.querySelector('#gso');if(so)so.onclick=async()=>{const off=st.show!='off',T=(st.sel.size?pick():[]).filter(i=>off?!i.o:i.o);if(!T.length)return toast('Tick the items first ☑',2500);
+  if(!(await askBox((off?'⏻ De-active ':'✔ Re-active ')+T.length+' item(s)?',(T.slice(0,5).map(i=>'• '+esc(i.n)).join('<br>')+(T.length>5?'<br>… and '+(T.length-5)+' more':'')+'<br><br>')+(off?'Hidden from item lists here and in WONDER. Scan still finds them. Re-active any time from Show › Deactivated.':'They will show in lists again (here and in WONDER).'),off?'De-active':'Re-active',off)))return;
   so.disabled=true;try{await call('mUpList',{id:'P'+Date.now().toString(36),name:off?'⏻OFF':'⏻ON',lines:T.map(i=>({c:String(i.a||i.n||i.id).slice(0,60),id:i.id,q:1}))});
    T.forEach(i=>{if(off){i.o=1;const k=ITEMS.indexOf(i);if(k>=0)ITEMS.splice(k,1);if(!OFFI.includes(i))OFFI.push(i)}else{delete i.o;const k=OFFI.indexOf(i);if(k>=0)OFFI.splice(k,1);if(!ITEMS.includes(i))ITEMS.push(i)}});itCache();
    st.sel.clear();sh.querySelector('#gsa').checked=false;const sm=sh.querySelector('#gsv [data-w=off] small');if(sm)sm.textContent=OFFI.length;draw();toast('✔ '+T.length+' item(s) '+(off?'deactivated':'active again')+' – WONDER updates in 2 min',3000)}catch(e){if(e.message!='stop')toast(e.message,3000)}so.disabled=false};
