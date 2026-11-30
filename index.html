@@ -169,6 +169,13 @@ textarea#os{width:100%;box-sizing:border-box;padding:10px;font-size:15px;border:
 #hb:active,#tact button:active{background:#ffffff38}
 body.gnon .tti{background:#ffffff14}
 .top:has(#tact button) .tti{display:none}
+/* ---- Loading skeletons 30-Nov (mobile improvement agent run 3) ---- */
+.sk{display:block}.sk i{display:block;border-radius:8px;background:linear-gradient(90deg,#e7eeec 25%,#f4f8f7 50%,#e7eeec 75%);background-size:300% 100%;animation:skm 1.3s ease-in-out infinite}
+@keyframes skm{0%{background-position:100% 0}100%{background-position:0 0}}@media (prefers-reduced-motion:reduce){.sk i{animation:none}}
+.sk .skl{display:flex;align-items:center;gap:8px;font-size:13px;color:#5b6d6a;font-weight:600;margin:2px 4px 12px}.sk .skl:before{content:'';width:14px;height:14px;border-radius:50%;border:2px solid #b9d8d3;border-top-color:#0f766e;animation:skr .8s linear infinite;flex:none}@keyframes skr{to{transform:rotate(360deg)}}
+.sk .skh{background:linear-gradient(135deg,#0f766e,#0f4c47);border-radius:18px;padding:16px;margin-bottom:16px;opacity:.9}.sk .skh i{background:#ffffff33;animation:none}
+.sk .skg{display:grid;grid-template-columns:1fr 1fr;gap:10px}.sk .skt{background:#fff;border:1px solid #e3ebe9;border-radius:14px;padding:14px;min-height:118px}
+.sk .skc{background:#fff;border-radius:14px;padding:4px 14px;box-shadow:0 1px 3px #0001}.sk .skr{display:flex;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid #eef2f1}.sk .skr:last-child{border-bottom:0}.sk .skr>div{flex:1}
 </style>
 </head>
 <body>
@@ -224,7 +231,7 @@ function ttlFix(){const t=$('#ttl'),b=$('#tti');if(!t||!b||t.textContent===ttlFi
  ttlFix.l=x;if(x!=t.textContent)t.textContent=x;k=TTW[x]||k;const br=x=='WONDER Mobile';b.className='tti'+(br?' brand':'');b.innerHTML=br?'W':k?ic(k):''}
 try{new MutationObserver(ttlFix).observe($('#ttl'),{childList:true,characterData:true,subtree:true})}catch(e){}
 function hGreet(){const h=new Date().getHours();return h<12?'Good morning':h<17?'Good afternoon':'Good evening'}
-async function home(keep){document.body.classList.remove('gnon');gvStop();const RO=home.done?null:sessionStorage.getItem('wm_open');home.done=1;sessionStorage.removeItem('wm_open');camStop();if(!keep&&NAVS.length){NAVS=[]}CT='';M=null;QT=null;hb(0);$('#ttl').textContent='WONDER Mobile';$('#app').innerHTML='<div class=card><p class=note>Loading…</p></div>';
+async function home(keep){document.body.classList.remove('gnon');gvStop();const RO=home.done?null:sessionStorage.getItem('wm_open');home.done=1;sessionStorage.removeItem('wm_open');camStop();if(!keep&&NAVS.length){NAVS=[]}CT='';M=null;QT=null;hb(0);$('#ttl').textContent='WONDER Mobile';$('#app').innerHTML=skel('home');
  try{ME=await call('mHome')}catch(e){if(e.message!='stop')$('#app').innerHTML='<div class=card><b class=err>'+esc(e.message)+'</b><div style="height:10px"></div><button class="btn ghost" onclick="home()">Try again</button></div>';return}
  $('#sub').textContent='Hello '+ME.name+' · '+SHOP;if(RO&&lGet().some(x=>x.id==RO))setTimeout(()=>{nav(lists);nav(()=>listOpen(RO))},60);setTimeout(()=>{if(!ITF)itemsFresh().catch(()=>{})},600);const F=ME.flags||{},open=ME.counts.filter(c=>c.status=='open').length,sent=(ls('wm_q_'+U(ME.name))||[]);
  const NS=ls('wm_lists_'+U(ME.name))||[],ns=NS.filter(x=>!x.up&&x.lines.length).length,pend=canAppr()&&ME.pend?ME.pend:0,MO=ls('wm_ord_'+U(ME.name))||[],od=F.order&&ls('wm_odraft_'+U(ME.name))&&(ls('wm_odraft_'+U(ME.name)).lines||[]).length;
@@ -254,7 +261,7 @@ function IK(){return 'wm_items_'+U(ME&&ME.name||'')}let ITF=null,OFFI=[];
 function itSplit(r){OFFI=[];const A=[];(r||[]).forEach(i=>{const g=String(i.g||'');if(i.o||g.charAt(0)=='⏻'){i.o=1;i.g=g.replace(/^⏻\s*/,'');OFFI.push(i)}else A.push(i)});return A}
 function itCache(){try{ls(IK(),{at:Date.now(),r:(ITEMS||[]).concat(OFFI).map(i=>{const o={};Object.keys(i).forEach(k=>{if(k.charAt(0)!='_'&&k!='o')o[k]=i[k]});o.g=(i.o?'⏻ ':'')+(i.g||'');return o})})}catch(_){}}
 function itemsFresh(){if(!ITF)ITF=call('mItems').then(r=>{ls(IK(),{at:Date.now(),r});ITEMS=itSplit(r);return ITEMS}).catch(e=>{ITF=null;throw e});return ITF}
-async function loadItems(){if(ITEMS)return ITEMS;const c=ls(IK());if(c&&c.r&&c.r.length){ITEMS=itSplit(c.r);itemsFresh().catch(()=>{});return ITEMS}$('#app').innerHTML='<div class=card><p class=note>Loading items… (only the first time)</p></div>';return await itemsFresh()}
+async function loadItems(){if(ITEMS)return ITEMS;const c=ls(IK());if(c&&c.r&&c.r.length){ITEMS=itSplit(c.r);itemsFresh().catch(()=>{});return ITEMS}$('#app').innerHTML=skel('list','Loading items… (only the first time)');return await itemsFresh()}
 function pinMenu(){hb(1);$('#ttl').textContent='Change PIN';$('#app').innerHTML=`<div class=card><label class=l>Old PIN</label><input id=o1 type=password inputmode=numeric maxlength=6><label class=l>New PIN</label><input id=o2 type=password inputmode=numeric maxlength=6><label class=l>New PIN again</label><input id=o3 type=password inputmode=numeric maxlength=6>
  <div style="height:12px"></div><button class="btn w" id=ogo>Change PIN</button><div class=err id=oe></div></div><div class=card><button class="btn ghost w" id=lo>Log out from this phone</button></div>`;
  $('#ogo').onclick=async()=>{const a=$('#o1').value.trim(),b=$('#o2').value.trim();if(b!==$('#o3').value.trim())return $('#oe').textContent='The two new PINs are not the same';try{await call('mChangePin',a,b);toast('✔ PIN changed');home()}catch(e){if(e.message!='stop')$('#oe').textContent=e.message}};
@@ -263,7 +270,7 @@ function pinMenu(){hb(1);$('#ttl').textContent='Change PIN';$('#app').innerHTML=
    Changes work at once on the phones; WONDER PC applies them at its next read (Audit Trail). ---------- */
 const MOBF=[['count','Stock count'],['quote','Quotation'],['stock','Show stock'],['rate','Show rate / MRP'],['value','Show stock value'],['gteach','Teach Genie'],['gstock','Stock In (photo)'],['newitem','Add new items (phone)'],['edititem','Edit items (phone)'],['approve','Approve lists (phone)'],['order','Take orders (salesman)'],['prod','Factory panel'],['pack','Godown panel'],['disp','Dispatch panel']];
 let ADM=null;
-async function admUsers(){hb(1);$('#ttl').textContent='👥 Users & PIN';$('#app').innerHTML='<div class=card><p class=note>Loading users…</p></div>';
+async function admUsers(){hb(1);$('#ttl').textContent='👥 Users & PIN';$('#app').innerHTML=skel('list','Loading users…');
  try{ADM=await call('mAdmUsers')}catch(e){if(e.message!='stop')$('#app').innerHTML='<div class=card><b class=err>'+esc(e.message)+'</b></div>';return}
  const L=ADM.users.slice().sort((a,b)=>(b.adm-a.adm)||(b.on-a.on)||String(a.u).localeCompare(String(b.u))),fg=L.filter(x=>x.forgot);
  $('#app').innerHTML=`${fg.length?`<div class=card style="background:#fdecea;border:1px solid #f3b4ae"><b>🔑 Forgot PIN: ${fg.map(x=>esc(x.u)).join(', ')}</b><p class=note style="margin:4px 0 0">Open the user → <b>Reset PIN to 1234</b>.</p></div>`:''}
@@ -323,7 +330,8 @@ function itemSheet(it){if(!it)return;const F=(ME&&ME.flags)||{},ed=canEdit(),sh=
 function lLink(){if(!LST)return 0;let n=0;const L=(ITEMS||[]).concat(OFFI||[]);LST.lines.forEach(l=>{if(l.id)return;let it=null;if(l.nw){const w=l.nw;it=L.find(i=>U(i.n)==U(w.n))||(w.a?L.find(i=>U(i.a)==U(w.a)||(i.x||[]).some(c=>U(c)==U(w.a))):null)}if(!it&&!l.nc)it=find(l.c);if(it){l.id=it.id;l.n=it.n;n++}});if(n){lSave(1,1);lDraw()}return n}
 function lAutoLink(delay){const id=LST&&LST.id;setTimeout(async()=>{try{ITF=null;await itemsFresh();if(LST&&LST.id==id){const n=lLink();if(n)toast('✔ '+n+' item(s) now in WONDER (green)',3000)}}catch(_){}},delay||0)}
 /* ---------- ✅ Approvals ---------- */
-async function approvals(){hb(1);$('#ttl').textContent='✅ Approvals';$('#app').innerHTML='<div class=card><p class=note>Loading…</p></div>';let P;try{P=await call('mPend')}catch(e){if(e.message!='stop')$('#app').innerHTML='<div class=card><b class=err>'+esc(e.message)+'</b></div>';return}APPR=P.list||[];
+function skel(t,lb){const L='<div class=skl role=status aria-live=polite>'+(lb||'Loading…')+'</div>';if(t=='home'){let g='';for(let k=0;k<4;k++)g+='<div class=skt><i style="width:44px;height:44px;border-radius:12px;margin-bottom:14px"></i><i style="width:70%;height:14px;margin-bottom:8px"></i><i style="width:50%;height:11px"></i></div>';return '<div class=sk><div class=skh><i style="width:62%;height:20px;margin-bottom:10px"></i><i style="width:44%;height:12px;margin-bottom:14px"></i><i style="width:38%;height:22px;border-radius:999px"></i></div>'+L+'<div class=skg>'+g+'</div></div>'}let r='';for(let k=0;k<6;k++)r+='<div class=skr><i style="width:40px;height:40px;border-radius:10px;flex:none"></i><div><i style="width:'+(78-k%3*14)+'%;height:14px;margin-bottom:7px"></i><i style="width:'+(46-k%2*12)+'%;height:11px"></i></div><i style="width:52px;height:22px;border-radius:999px;flex:none"></i></div>';return '<div class=sk>'+L+'<div class=skc>'+r+'</div></div>'}
+async function approvals(){hb(1);$('#ttl').textContent='✅ Approvals';$('#app').innerHTML=skel('list','Loading approvals…');let P;try{P=await call('mPend')}catch(e){if(e.message!='stop')$('#app').innerHTML='<div class=card><b class=err>'+esc(e.message)+'</b></div>';return}APPR=P.list||[];
  $('#app').innerHTML=`<div class=card>${APPR.map((x,k)=>x.k=='cnt'?`<div class=it data-k=${k} style="cursor:pointer"><div class=nm><b>📋 Count No. ${esc(x.no)} · ${esc(x.by)}</b><span>${esc([dmy(x.date),x.mc,x.lines.length+' items',x.st=='hold'?'on hold':''].filter(Boolean).join(' · '))}</span></div><span class=pill style="color:#b5600f;background:#fdf0e1">Check</span></div>`
    :`<div class=it data-k=${k} style="cursor:pointer"><div class=nm><b>📥 Stock In · ${esc(x.by)}</b><span>${esc([x.sup,x.bill?'Bill '+x.bill:'',x.lines.length+' items',String(x.at).slice(0,16).replace('T',' ')].filter(Boolean).join(' · '))}</span></div><span class=pill style="color:#1d4ed8;background:#e5edff">Check</span></div>`).join('')||'<p class=note style="margin:0">Nothing is waiting. New scan lists and Stock In from staff come here.</p>'}
   <div style="height:8px"></div><button class="btn ghost w" id=apr>↻ Refresh</button></div><p class=note style="margin:8px 4px">Same as WONDER › Verify / Phone Stock In. Your decision goes to WONDER in about 2 minutes and is written in Audit Trail.</p>`;
@@ -404,7 +412,7 @@ function fullList(O,F,done){const fin=i=>String(i.g||'Other').split(/\s+/)[0]||'
   if(!l&&v){l={id:it.id,q:'',r:F.rate&&it.r>0?it.r:''};O.lines.push(l)}if(l){if(v)l.q=v;else O.lines.splice(O.lines.indexOf(l),1)}cnt()});
  const close=()=>{sh.remove();done()};sh.querySelector('#flx').onclick=close;sh.querySelector('#flok').onclick=close;chips();draw()}
 let ORDS=[];
-async function myOrders(){hb(1);$('#ttl').textContent='📦 My orders';$('#app').innerHTML='<div class=card><p class=note>Loading…</p></div>';try{ORDS=(await call('mOrders')).list||[]}catch(e){if(e.message!='stop')$('#app').innerHTML='<div class=card><b class=err>'+esc(e.message)+'</b></div>';return}
+async function myOrders(){hb(1);$('#ttl').textContent='📦 My orders';$('#app').innerHTML=skel('list','Loading orders…');try{ORDS=(await call('mOrders')).list||[]}catch(e){if(e.message!='stop')$('#app').innerHTML='<div class=card><b class=err>'+esc(e.message)+'</b></div>';return}
  let f='open';const draw=()=>{const q=U(($('#oqq')||{}).value||''),L=ORDS.filter(o=>(f=='all'||(f=='open'?!['delivered','rejected','cancelled'].includes(o.st):o.st=='delivered'))&&(!q||U(o.id+' '+o.party+' '+(o.so||'')).includes(q)));
   $('#oll').innerHTML=L.map(o=>{const t=oSt(o.st);return`<div class=ocard data-o="${esc(o.id)}"><div class=oh><b>${esc(o.party)}</b><span class=pill style="color:#fff;background:${t.c}">${esc(t.l)}</span></div><div class=note>${esc(o.id)}${o.so?' · SO '+esc(o.so):''} · ${o.n} items · ₹${f2(o.t)} · needed ${esc(dmy(o.dd))}</div>${oBar(o.st)}</div>`}).join('')||'<p class=note style="padding:8px">No orders here.</p>';
   document.querySelectorAll('#ofl button').forEach(b=>b.classList.toggle('on',b.dataset.f==f))};
@@ -424,7 +432,7 @@ function orderOne(id){const o=ORDS.find(x=>x.id==id);if(!o)return myOrders();hb(
 const DPT={prod:{t:'Factory',ic:'🏭',sub:'what to make'},pack:{t:'Godown',ic:'📦',sub:'what to pack'},disp:{t:'Dispatch',ic:'🚚',sub:'what to deliver'}};
 const dCan=k=>!!(ME&&(ME.adm||(ME.flags||{})[k]));
 function shortP(n){const T=x=>x.charAt(0).toUpperCase()+x.slice(1).toLowerCase(),w=String(n||'').trim().split(/\s+/).filter(Boolean);return w.length>1?w[0].charAt(0).toUpperCase()+'. '+T(w[1].slice(0,4))+(w[1].length>4?'.':''):T(w[0]||'')}
-async function deptPanel(k,tab){hb(1);const D=DPT[k];$('#ttl').textContent=D.ic+' '+D.t;$('#app').innerHTML='<div class=card><p class=note>Loading…</p></div>';let L=[];
+async function deptPanel(k,tab){hb(1);const D=DPT[k];$('#ttl').textContent=D.ic+' '+D.t;$('#app').innerHTML=skel('list');let L=[];
  try{L=(await call('mDept',k)).list||[]}catch(e){if(e.message!='stop')$('#app').innerHTML='<div class=card><b class=err>'+esc(e.message)+'</b></div>';return}
  L.sort((a,b)=>String(a.dd||'9').localeCompare(String(b.dd||'9'))||String(a.at).localeCompare(String(b.at)));tab=tab||(k=='prod'?'items':'orders');
  const due=o=>{if(!o.dd)return'';const d=Math.round((new Date(o.dd+'T00:00')-new Date(new Date().toDateString()))/864e5);return d<0?'<b style="color:#b42318">late '+(-d)+'d</b>':d==0?'<b style="color:#b45309">today</b>':d==1?'tomorrow':dmy(o.dd)};
@@ -510,7 +518,7 @@ async function counts(){hb(1);$('#ttl').textContent='📦 Stock count';const L=(
  $('#app').innerHTML=`<div class=card><h3 style="margin:0 0 6px">What to count</h3>${L.map(c=>{const st=ST[c.status]||ST.open;return`<div class=it data-c="${c.tok}" style="cursor:pointer"><div class=nm><b>Count No. ${esc(c.no)} · ${esc(c.mc)}</b><span>${esc([dmy(c.date),c.note,c.n?c.n+' items':'any item',c.mine?'for you':'for all staff'].filter(Boolean).join(' · '))}</span></div><span class=pill style="color:${st[1]};background:${st[2]}">${st[0]}</span></div>`}).join('')||'<p class=note>Nothing to count right now.<br>The shop gives counts from WONDER (Phone Stock Count › New Count). For your own counting use <b>📋 My scan lists</b>.</p>'}
   <div style="height:8px"></div><button class="btn ghost w" id=rf>↻ Refresh</button></div>`;
  document.querySelectorAll('[data-c]').forEach(x=>x.onclick=()=>nav(()=>openC(x.dataset.c)));$('#rf').onclick=async()=>{ME=await call('mHome');counts()}}
-async function openC(tok){$('#app').innerHTML='<div class=card><p class=note>Opening…</p></div>';
+async function openC(tok){$('#app').innerHTML=skel('list','Opening…');
  try{const r=await call('mCntOpen',tok);CT=tok;M={status:r.meta.status,meta:r.meta,list:r.list};IT=r.items||[];Q={};DIRTY={};CLR=new Set();RECENT=[];Object.keys(r.q||{}).forEach(id=>Q[id]=r.q[id].c);SV={...Q};COPS={};
   const s=ls('wc_'+tok)||{};Object.keys(s).forEach(id=>{if(IT.some(i=>i.id==id)){DIRTY[id]=s[id];Q[id]=s[id]}});
   $('#ttl').textContent='📦 Count No. '+(r.meta.no||'');TAB=M.list?'list':'done';lastSave=0;draw()}
@@ -647,7 +655,7 @@ function scanSettings(){hb(1);$('#ttl').textContent='⚙ Scanner settings';
  document.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{SET[b.dataset.c]=b.dataset.v;setSave();if(b.dataset.c=='vol'||b.dataset.c=='voice')beep('ok');scanSettings()});$('#sup').onclick=()=>upCheck(true)}
 async function askQ(name){if(!SET.askQty)return 1;const a=await inBox('Quantity',esc(name),'1',1);if(a==null)return null;const n=+String(a).replace(',','.');return isFinite(n)&&n>0?n:null}
 /* ---------- auto update: version.json on the app site; checked at start, when the app comes back, and every 10 min ---------- */
-const APP_V='30-Nov-2026 10:53';
+const APP_V='30-Nov-2026 20:06';
 async function upCheck(manual){try{const j=await fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json());
  if(j&&j.v&&j.v!==APP_V){const k='wm_upd_'+j.v,t=+(sessionStorage.getItem(k)||0);if(!manual&&Date.now()-t<120000)return;sessionStorage.setItem(k,Date.now());
   try{await leaving()}catch(_){}const b=document.createElement('div');b.className='upd';b.textContent='⟳ Updating WONDER Mobile to '+j.v+'…';document.body.appendChild(b);
